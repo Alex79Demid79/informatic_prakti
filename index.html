@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практическая работа по информатике - Поисковые запросы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #667eea;
+        }
+
+        .hero {
+            background: rgba(255, 255, 255, 0.9);
+            margin-top: 80px;
+            padding: 100px 0;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: transform 0.3s;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        section {
+            background: rgba(255, 255, 255, 0.9);
+            margin: 40px 0;
+            padding: 60px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2.2em;
+        }
+
+        h3 {
+            color: #667eea;
+            margin: 20px 0 10px 0;
+        }
+
+        h4 {
+            color: #764ba2;
+            margin: 15px 0 8px 0;
+        }
+
+        .search-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .search-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .search-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .search-example {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+            font-family: monospace;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .conclusion {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 50px;
+            border-radius: 15px;
+            margin-top: 40px;
+        }
+
+        .conclusion h2 {
+            color: white;
+        }
+
+        .tools-list {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            color: #333;
+        }
+
+        .tools-list ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .tools-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .tools-list li:before {
+            content: "• ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+        }
+
+        .author-info {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .author-nickname {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 20px;
+                flex-direction: column;
+            }
+
+            nav ul li {
+                margin: 10px 0;
+            }
+
+            .hero h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo">Поисковые запросы</div>
+            <nav>
+                <ul>
+                    <li><a href="#about">О проекте</a></li>
+                    <li><a href="#search">Поисковые системы</a></li>
+                    <li><a href="#types">Типы запросов</a></li>
+                    <li><a href="#advanced">Продвинутый поиск</a></li>
+                    <li><a href="#conclusion">Вывод</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h1>Эффективный поиск в интернете</h1>
+            <p>Изучаем методы и техники поиска информации в современных поисковых системах</p>
+            <div>
+                <a href="#search" class="btn">Начать изучение</a>
+                <a href="#conclusion" class="btn">Мои результаты</a>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>О проекте</h2>
+            <p>Этот образовательный сайт создан в рамках практической работы по информатике для демонстрации навыков веб-разработки и изучения принципов работы поисковых систем.</p>
+            
+            <h3>Цели и задачи проекта:</h3>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h4>Изучение</h4>
+                    <p>Освоить принципы формирования поисковых запросов</p>
+                </div>
+                <div class="skill-card">
+                    <h4>Практика</h4>
+                    <p>Применить знания HTML, CSS, JavaScript на практике</p>
+                </div>
+                <div class="skill-card">
+                    <h4>Создание</h4>
+                    <p>Разработать полноценный образовательный веб-сайт</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="search">
+            <h2>Поисковые системы</h2>
+            <p>Поисковые системы - это сложные алгоритмы, которые индексируют миллиарды веб-страниц и помогают пользователям находить нужную информацию.</p>
+            
+            <h3>Как работают поисковые системы:</h3>
+            <div class="search-types">
+                <div class="search-card">
+                    <h4>Сканирование</h4>
+                    <p>Поисковые роботы (краулеры) постоянно сканируют интернет и добавляют страницы в индекс</p>
+                </div>
+                <div class="search-card">
+                    <h4>Индексация</h4>
+                    <p>Информация с веб-страниц анализируется и сохраняется в гигантских базах данных</p>
+                </div>
+                <div class="search-card">
+                    <h4>Ранжирование</h4>
+                    <p>При поисковом запросе система находит наиболее релевантные страницы и сортирует их по полезности</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="types">
+            <h2>Типы поисковых запросов</h2>
+            
+            <div class="search-types">
+                <div class="search-card">
+                    <h3>По параметрам</h3>
+                    <p>Использование конкретных характеристик для точного поиска товаров или услуг</p>
+                    <div class="search-example">
+                        <strong>Примеры:</strong><br>
+                        "смартфон 128 ГБ черный"<br>
+                        "отель 5 звезд у моря"<br>
+                        "курсы английского для начинающих"
+                    </div>
+                </div>
+
+                <div class="search-card">
+                    <h3>По времени</h3>
+                    <p>Ограничение поиска определенным временным периодом для получения актуальной информации</p>
+                    <div class="search-example">
+                        <strong>Примеры:</strong><br>
+                        "новости технологии 2024"<br>
+                        "погода на завтра"<br>
+                        "after:2023-01-01 before:2023-12-31"
+                    </div>
+                </div>
+
+                <div class="search-card">
+                    <h3>По типу</h3>
+                    <p>Поиск определенных форматов файлов или типов контента</p>
+                    <div class="search-example">
+                        <strong>Примеры:</strong><br>
+                        "filetype:pdf учебник физики"<br>
+                        "filetype:docx отчет"<br>
+                        "type:jpg обои природа"
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="advanced">
+            <h2>Продвинутые техники поиска</h2>
+            
+            <div class="search-types">
+                <div class="search-card">
+                    <h3>По условию</h3>
+                    <p>Использование логических операторов для сложных условий поиска</p>
+                    <div class="search-example">
+                        <strong>Операторы:</strong><br>
+                        " " - точная фраза<br>
+                        - - исключение слова<br>
+                        OR - логическое ИЛИ<br>
+                        ~ - поиск синонимов<br>
+                        * - заменяет любое слово
+                    </div>
+                </div>
+
+                <div class="search-card">
+                    <h3>По сайту</h3>
+                    <p>Ограничение поиска конкретным веб-сайтом или доменом</p>
+                    <div class="search-example">
+                        <strong>Примеры:</strong><br>
+                        "site:wikipedia.org Наполеон"<br>
+                        "site:gov.ru законы"<br>
+                        "site:edu.ru информатика"
+                    </div>
+                </div>
+
+                <div class="search-card">
+                    <h3>Комбинированные запросы</h3>
+                    <p>Сочетание нескольких параметров для максимально точного результата</p>
+                    <div class="search-example">
+                        <strong>Пример:</strong><br>
+                        "filetype:pdf site:edu математика 10 класс 2023..2024 -решебник"
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="conclusion" class="conclusion">
+            <h2>Вывод и результаты работы</h2>
+            
+            <h3>Чему я научился в данной практической работе:</h3>
+            <div class="tools-list">
+                <ul>
+                    <li>Создавать современные веб-сайты с использованием HTML5 и CSS3</li>
+                    <li>Работать с адаптивной версткой для разных устройств</li>
+                    <li>Применять CSS Grid и Flexbox для создания сложных макетов</li>
+                    <li>Добавлять интерактивность с помощью JavaScript</li>
+                    <li>Понимать принципы работы поисковых систем</li>
+                    <li>Формулировать эффективные поисковые запросы</li>
+                    <li>Использовать продвинутые операторы поиска</li>
+                    <li>Оптимизировать код для быстрой загрузки страниц</li>
+                </ul>
+            </div>
+
+            <h3>Оборудование и технологии, использованные в работе:</h3>
+            <div class="tools-list">
+                <ul>
+                    <li>Компьютер: Персональный компьютер с ОС Windows</li>
+                    <li>Текстовый редактор: Блокнот (Notepad)</li>
+                    <li>Языки программирования: HTML5, CSS3, JavaScript</li>
+                    <li>Технологии верстки: CSS Grid, Flexbox, анимации</li>
+                    <li>Браузер для тестирования: Google Chrome</li>
+                    <li>Графика: CSS-градиенты, тени, трансформации</li>
+                    <li>Оптимизация: Семантическая верстка, минимизация кода</li>
+                </ul>
+            </div>
+
+            <p style="margin-top: 20px; font-style: italic;">
+                Эта практическая работа позволила мне не только освоить технические навыки веб-разработки, 
+                но и понять важность эффективного поиска информации в современном цифровом мире. 
+                Я научился создавать качественные веб-продукты и получил ценный опыт, который смогу 
+                применять в будущих проектах.
+            </p>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="author-info">
+                Работу выполнил: <span class="author-nickname">Alex79_Demi79</span>
+            </div>
+            <p>Практическая работа по информатике, 9 класс</p>
+            <p>Тема: "Создание образовательного сайта о поисковых запросах"</p>
+            <p>2024 учебный год | Все права защищены</p>
+        </div>
+    </footer>
+
+    <script>
+        // Плавная прокрутка
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Анимация при загрузке
+        window.addEventListener('load', function() {
+            document.querySelector('.hero').style.opacity = '1';
+            document.querySelector('.hero').style.transform = 'translateY(0)';
+        });
+
+        // Добавляем простой эффект для карточек
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.search-card, .skill-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>
